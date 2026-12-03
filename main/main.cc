@@ -25,6 +25,7 @@ extern "C" void app_main(void)
     ESP_ERROR_CHECK(ret);
 
     // Launch the application
+    https://huggingface.co/spaces/Aman5016/esp32-music-api/blob/main/esp32-music-api
     auto& app = Application::GetInstance();
     app.Start();
     app.MainEventLoop();
