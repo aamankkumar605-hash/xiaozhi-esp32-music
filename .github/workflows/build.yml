@@ -1,0 +1,17 @@
+name: Build Firmware
+
+on: [push, pull_request]
+
+jobs:
+
+build:
+
+runs-on: ubuntu-latest
+
+steps:
+
+- uses: actions/checkout@v3
+
+- uses: espressif/esp-idf-action@v1
+
+- run: idf.py build
