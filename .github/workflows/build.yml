@@ -20,16 +20,10 @@ jobs:
             echo "CONFIG_OLED_SSD1306_128X32=n" >> sdkconfig.defaults
             idf.py reconfigure
             idf.py build
+            cd build && esptool.py --chip esp32 merge_bin -o merged-firmware.bin @flash_args
 
-      - name: Upload Firmware
+      - name: Upload Merged Firmware
         uses: actions/upload-artifact@v4
         with:
-          name: xiaozhi-esp32-128x64
-          path: |
-            build/bootloader/bootloader.bin
-            build/partition_table/partition-table.bin
-            build/xiaozhi.bin
-            build/ota_data_initial.bin
-            build/srmodels/srmodels.bin
-            build/generated_assets.bin
-          if-no-files-found: ignore
+          name: xiaozhi-128x64-merged
+          path: build/merged-firmware.bin
