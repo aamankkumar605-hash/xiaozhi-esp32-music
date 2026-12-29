@@ -11,9 +11,10 @@ jobs:
 
       - uses: espressif/esp-idf-ci-action@v1
         with:
-          esp_idf_version: v5.3
+          esp_idf_version: v5.4
           target: esp32
           command: |
+            set -e
             idf.py set-target esp32
             echo "CONFIG_BOARD_TYPE_BREAD_COMPACT_ESP32=y" >> sdkconfig.defaults
             echo "CONFIG_OLED_SSD1306_128X64=y" >> sdkconfig.defaults
